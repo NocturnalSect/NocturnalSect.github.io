@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手记 ✦ 凄煌的浅眠屿</title>
+<meta name="description" content="凄煌的浅眠屿 · 手记：她在艾欧泽亚写下的几页。">
+<meta name="theme-color" content="#06030b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1.5 25 16 16 30.5 7 16z' fill='%23e0214b'/%3E%3Cpath d='M16 9 20.5 16 16 23 11.5 16z' fill='%2306030b'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/NotoSerifSC-display-subset.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/CormorantGaramond-var-latin.woff2">
+<link rel="stylesheet" href="../css/sub.css">
+<link rel="stylesheet" href="../css/bgm.css">
+</head>
+<body class="sub" data-page="journal">
+<!-- 子页面「手记」（v9.3）：外框（左边的红线与入口、夜空、时间、背景音乐）由 js/sub.js 搭起来，目录与正文由 js/journal.js 按 journal/entries.js 生成 -->
+<div class="sub-sky" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="threads" aria-hidden="true"></div>
+<div class="sub-shade" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+
+<nav class="rail" id="rail" aria-label="站点入口"></nav>
+
+<main class="page" id="page">
+  <header class="ph">
+    <p class="ph-kicker rise" id="phKicker" style="--d:.05">02 · JOURNAL</p>
+    <h1 class="ph-title rise" style="--d:.12"><span class="ph-zh" id="phZh">手记</span><span class="ph-en" id="phEn">Journal</span></h1>
+    <svg class="ph-rule rise" style="--d:.2" viewBox="0 0 280 16" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="phRuleFade" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="266" y2="0">
+          <stop offset="0" stop-color="#e6dbf3" stop-opacity=".78"/>
+          <stop offset=".7" stop-color="#e6dbf3" stop-opacity=".3"/>
+          <stop offset="1" stop-color="#e6dbf3" stop-opacity=".08"/>
+        </linearGradient>
+      </defs>
+      <path class="rule-silver" d="M0 8 L12 6.7 L16 8 L12 9.3 Z"/>
+      <circle class="rule-silver" cx="22" cy="8" r="1.1"/>
+      <path class="rule-ring" d="M34 0.8 L41.2 8 L34 15.2 L26.8 8 Z"/>
+      <path class="rule-gem" d="M34 3.2 L38.8 8 L34 12.8 L29.2 8 Z"/>
+      <circle class="rule-silver" cx="46" cy="8" r="1.1"/>
+      <path class="rule-line" d="M52 8 H262"/>
+      <path class="rule-line thin" d="M52 10.6 H160"/>
+      <path class="rule-star" d="M271 2.6 L272.2 6.8 L276.4 8 L272.2 9.2 L271 13.4 L269.8 9.2 L265.6 8 L269.8 6.8 Z"/>
+    </svg>
+    <p class="ph-lead rise" id="phLead" style="--d:.28">手记还没有落笔。</p>
+  </header>
+
+  <!-- 目录：一条时间线 -->
+  <div class="jr-index" id="jrIndex">
+    <div class="shots-bar rise" id="bar" style="--d:.3" hidden>
+      <div class="tags" id="tags"></div>
+      <p class="shots-count" id="count"></p>
+    </div>
+    <ol class="jr-list" id="jrList"></ol>
+
+    <!-- 还没有手记：一本摊开的本子，墨水一行一行慢慢写出来 -->
+    <section class="empty rise" id="empty" style="--d:.34" hidden>
+      <svg class="empty-book" viewBox="0 0 420 230" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="bookPage" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1f1131"/><stop offset="1" stop-color="#110a1c"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="210" cy="210" rx="172" ry="8" fill="rgba(0,0,0,.45)"/>
+        <path class="book-page" d="M28 60 Q118 42 208 60 L208 198 Q118 180 28 198 Z"/>
+        <path class="book-page" d="M212 60 Q302 42 392 60 L392 198 Q302 180 212 198 Z"/>
+        <g class="book-lines">
+          <path d="M232 88 Q300 76 372 88"/><path d="M232 108 Q300 96 372 108"/><path d="M232 128 Q300 116 372 128"/><path d="M232 148 Q300 136 372 148"/><path d="M232 168 Q300 156 372 168"/>
+        </g>
+        <g class="book-ink">
+          <path pathLength="1" d="M48 88 Q118 76 188 88"/>
+          <path pathLength="1" d="M48 108 Q118 96 188 108"/>
+          <path pathLength="1" d="M48 128 Q118 116 188 128"/>
+          <path pathLength="1" d="M48 148 Q110 137 170 147"/>
+          <path pathLength="1" d="M48 168 Q86 162 122 166"/>
+        </g>
+        <path class="book-spine" d="M210 56 V202"/>
+        <path class="book-ribbon" d="M205.5 54 H214.5 V216 L210 209 L205.5 216 Z"/>
+        <g transform="translate(316 112) rotate(34)">
+          <path class="quill-vane" d="M0 -84 C15 -62 19 -12 6 38 C3 46 -3 46 -5 38 C-13 -12 -11 -62 0 -84 Z"/>
+          <path class="quill-shaft" d="M0 -86 C2 -34 2 18 0 66"/>
+          <path class="quill-nib" d="M-1.8 60 L0 72 L1.8 60 Z"/>
+        </g>
+        <circle class="ink-dot" cx="272" cy="176" r="2.3"/>
+      </svg>
+      <p class="empty-title">此处暂且留白。</p>
+      <p class="empty-sub">第一页还空着。</p>
+    </section>
+  </div>
+
+  <!-- 读一篇（地址栏里是 #/这一篇的编号） -->
+  <section class="jr-read" id="jrRead" hidden>
+    <a class="jr-back" href="#/" data-hover>回到目录</a>
+    <article class="jr-art">
+      <header class="jr-head">
+        <p class="jr-meta-line"><span class="jr-when" id="jrDate"></span><span class="jr-where" id="jrPlace"></span></p>
+        <h2 class="jr-h1" id="jrTitle" tabindex="-1"></h2>
+        <p class="jr-tags" id="jrTags"></p>
+        <svg class="ph-rule" viewBox="0 0 280 16" aria-hidden="true" focusable="false">
+          <!-- 自己带一份渐变：读一篇时页首（连同它那份渐变）是藏起来的 -->
+          <defs>
+            <linearGradient id="jrRuleFade" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="266" y2="0">
+              <stop offset="0" stop-color="#e6dbf3" stop-opacity=".78"/>
+              <stop offset=".7" stop-color="#e6dbf3" stop-opacity=".3"/>
+              <stop offset="1" stop-color="#e6dbf3" stop-opacity=".08"/>
+            </linearGradient>
+          </defs>
+          <path class="rule-silver" d="M0 8 L12 6.7 L16 8 L12 9.3 Z"/>
+          <circle class="rule-silver" cx="22" cy="8" r="1.1"/>
+          <path class="rule-ring" d="M34 0.8 L41.2 8 L34 15.2 L26.8 8 Z"/>
+          <path class="rule-gem" d="M34 3.2 L38.8 8 L34 12.8 L29.2 8 Z"/>
+          <circle class="rule-silver" cx="46" cy="8" r="1.1"/>
+          <path class="rule-line" d="M52 8 H262"/>
+          <path class="rule-line thin" d="M52 10.6 H160"/>
+          <path class="rule-star" d="M271 2.6 L272.2 6.8 L276.4 8 L272.2 9.2 L271 13.4 L269.8 9.2 L265.6 8 L269.8 6.8 Z"/>
+        </svg>
+      </header>
+      <figure class="jr-cover" id="jrCover" hidden></figure>
+      <div class="jr-body" id="jrBody"></div>
+    </article>
+    <nav class="jr-pn" aria-label="翻页">
+      <a class="jr-prev" id="jrPrev" data-hover hidden></a>
+      <a class="jr-next" id="jrNext" data-hover hidden></a>
+    </nav>
+  </section>
+</main>
+
+<!-- 左下角艾欧泽亚时间（js/eorzea.js），右下角背景音乐「夜曲」（js/bgm.js） -->
+<div class="clock" id="clock" tabindex="0" aria-label="艾欧泽亚时间">
+  <i class="clock-gem" aria-hidden="true"></i>
+  <span class="clock-et">ET</span>
+  <span class="clock-time" data-et-time>--:--</span>
+  <i class="clock-sky" aria-hidden="true">
+    <svg class="sky-moon" viewBox="0 0 14 14"><mask id="clockMoonCut"><rect width="14" height="14" fill="#fff"/><circle cx="9.6" cy="4.6" r="4.5" fill="#000"/></mask><circle cx="7" cy="7" r="5.4" fill="currentColor" mask="url(#clockMoonCut)"/></svg>
+    <svg class="sky-sun" viewBox="0 0 14 14"><path d="M7 0.4 L8.1 5.9 L13.6 7 L8.1 8.1 L7 13.6 L5.9 8.1 L0.4 7 L5.9 5.9 Z" fill="currentColor"/><circle cx="7" cy="7" r="1.6" fill="currentColor"/></svg>
+  </i>
+  <span class="clock-date" data-et-date></span>
+</div>
+<div class="dock" id="dock"></div>
+
+<svg class="corner" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="cornerH" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="138" y2="0"><stop offset="0" stop-color="#e6dbf3" stop-opacity=".85"/><stop offset="1" stop-color="#e6dbf3" stop-opacity="0"/></linearGradient>
+    <linearGradient id="cornerV" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="138"><stop offset="0" stop-color="#e6dbf3" stop-opacity=".85"/><stop offset="1" stop-color="#e6dbf3" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g transform="translate(152 8) scale(-1 1)">
+    <path d="M0 0 H138" stroke="url(#cornerH)" stroke-width=".9" fill="none"/>
+    <path d="M0 0 V138" stroke="url(#cornerV)" stroke-width=".9" fill="none"/>
+    <path d="M8 8 H74" stroke="url(#cornerH)" stroke-width=".55" fill="none"/>
+    <path d="M8 8 V74" stroke="url(#cornerV)" stroke-width=".55" fill="none"/>
+    <g class="corner-curl" fill="none" stroke-width=".8" stroke-linecap="round">
+      <path d="M21 13 C34 13 41 19 39 26 C37 32 29 31 30 25 C31 21 36 22 35 26"/>
+      <path d="M13 21 C13 34 19 41 26 39 C32 37 31 29 25 30 C21 31 22 36 26 35"/>
+      <path d="M42 8 C50 8 55 11 58 15"/>
+      <path d="M8 42 C8 50 11 55 15 58"/>
+    </g>
+    <path class="corner-ring" d="M13 3 L23 13 L13 23 L3 13 Z"/>
+    <path class="corner-gem" d="M13 6.4 L19.6 13 L13 19.6 L6.4 13 Z"/>
+    <circle class="corner-dot" cx="64" cy="18" r="1.1"/>
+    <circle class="corner-dot" cx="18" cy="64" r="1.1"/>
+    <path class="corner-star" d="M100 -3.6 L101 -1 L103.6 0 L101 1 L100 3.6 L99 1 L96.4 0 L99 -1 Z"/>
+    <path class="corner-star" d="M0 96.4 L1 99 L3.6 100 L1 101 L0 103.6 L-1 101 L-3.6 100 L-1 99 Z"/>
+  </g>
+</svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="cur" aria-hidden="true"></canvas>
+<noscript><p style="position:fixed;inset:0;z-index:200;display:grid;place-items:center;margin:0;background:#06030b;color:#f4e7e4;font:16px serif">手记 ✦ 凄煌的浅眠屿 —— 这个页面需要启用 JavaScript。</p></noscript>
+<script type="module" src="../js/journal.js"></script>
+</body>
+</html>

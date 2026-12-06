@@ -1,0 +1,492 @@
+/* ═══════════════════════════════════════════════════════════
+   Lamentlit · 凄煌
+   视觉线索：她眉心与颈上的菱形鳞片、垂落的红发、深紫的衣料。
+   一根红线从屏幕顶端垂下，入口是串在线上的鳞片；背后是一轮暗月。
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── 字体（都在 assets/fonts 里，不依赖线上字体服务）──
+   中文标题与入口（v9）：思源宋体 Noto Serif SC 的子集，可变字重 400–700（v9.2 起也包括子页面、背景音乐上的字）。宋体的横细竖粗，和花体一笔里的粗细变化是一个道理，
+   所以放在花体旁边很稳；改了标题 / 入口名后要重新生成子集（见 README自己看.md 里「改了中文要注意」）。
+   花体 Lamentlit Script：Ballet（显示用的字形，SIL OFL）的子集；花体字母改了也要重新生成（原型项目里的 tools/make-script-font.mjs）。
+   缺字时依次回落到旧的 Noto Serif SC 子集、系统衬线。 */
+@font-face { font-family: "Lamentlit Display"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("../assets/fonts/NotoSerifSC-display-subset.woff2") format("woff2"); }
+@font-face { font-family: "Lamentlit Script"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../assets/fonts/Ballet-subset.woff2") format("woff2"); }
+/* v9.1：花体大字 Hypnagos 用 Pinyon Script；「浅眠屿」与加载画面上的中文用仙人掌古典宋（都是 SIL OFL 子集） */
+@font-face { font-family: "Lamentlit Pinyon"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../assets/fonts/PinyonScript-subset.woff2") format("woff2"); }
+@font-face { font-family: "Lamentlit Classic"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../assets/fonts/CactusClassicalSerif-subset.woff2") format("woff2"); }
+@font-face { font-family: "Lamentlit Serif"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("../assets/fonts/NotoSerifSC-500-subset.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("../assets/fonts/CormorantGaramond-var-latin.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("../assets/fonts/CormorantGaramond-italic-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("../assets/fonts/CormorantGaramond-italic-500-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --void: #06030b;
+  --night: #100818;
+  --plum: #1b0e29;
+  --crimson: #e0214b;
+  --crimson-hi: #ff5c7e;
+  --crimson-deep: #7d1032;
+  --violet: #4a3a8c;
+  --violet-hi: #a08cf0;
+  --bone: #f4e7e4;
+  --ash: #c2b2c0;
+  --dim: #8f7f95;
+
+  --pad: clamp(30px, 4.6vw, 96px);
+
+  --zh: "Lamentlit Display", "Lamentlit Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", "NSimSun", serif;
+  --en: "Cormorant Garamond", "Cormorant", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --script: "Lamentlit Script", "Cormorant Garamond", "Palatino Linotype", serif;
+  --pinyon: "Lamentlit Pinyon", "Lamentlit Script", "Cormorant Garamond", serif;
+  --classic: "Lamentlit Classic", "Lamentlit Display", "Noto Serif SC", "Songti SC", serif;
+  /* 页面上的小字（v9.1）：英文、数字用 Cormorant，中文用思源宋体——不再用系统的微软雅黑 */
+  --small: "Cormorant Garamond", "Lamentlit Display", "Noto Serif SC", "Songti SC", "STSong", serif;
+  --ui: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  position: relative;
+  overflow: hidden;
+  background: var(--void);
+  color: var(--bone);
+  font-family: var(--ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+kbd { font: inherit; }
+::selection { background: rgba(224, 33, 75, 0.5); color: #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* 自定义光标：只在精细指针 + JS 就绪后才隐藏系统光标 */
+@media (pointer: fine) {
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
+}
+
+/* ── 世界：背景光 + 暗月 + 角色。出场时整体通过一道缝显露 ── */
+#world {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+}
+/* 底色：右侧是圆光后的紫红，左上一抹冷的月光，左下角一点炭火的余温；上面再叠 canvas 里的星云、星座、垂丝。
+   单独放在伪元素里，出场时由 --bg 控制它淡入（加载时是纯黑，不能一下子冒出一团紫色） */
+#world::before {
+  content: ""; position: absolute; inset: 0; opacity: var(--bg, 1);
+  background:
+    radial-gradient(1300px 1000px at 57% 42%, #381843 0%, rgba(56, 24, 67, 0) 62%),
+    radial-gradient(1000px 720px at 10% 8%, rgba(46, 56, 138, 0.3), rgba(46, 56, 138, 0) 70%),
+    radial-gradient(920px 660px at 16% 94%, rgba(138, 20, 60, 0.28), rgba(138, 20, 60, 0) 70%),
+    linear-gradient(180deg, #0b0716 0%, #07040c 100%);
+}
+#world canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* 落在她身上的光：逆光描边、眼中之光、光波扫过她的那一段。用「滤色」叠上去，只会提亮，不会弄脏她的颜色 */
+#world #lumen { mix-blend-mode: screen; pointer-events: none; }
+
+/* 压暗四周与左侧：让标题与入口永远好读（v7：人物更靠中间、露到腰带，左侧与底部压得轻一些） */
+#shade {
+  position: fixed; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    radial-gradient(120% 105% at 57% 46%, rgba(0, 0, 0, 0) 54%, rgba(4, 2, 8, 0.66) 100%),
+    linear-gradient(90deg, rgba(5, 2, 9, 0.66) 0%, rgba(5, 2, 9, 0.3) 20%, rgba(5, 2, 9, 0) 36%),
+    linear-gradient(0deg, rgba(5, 2, 9, 0.42) 0%, rgba(5, 2, 9, 0) 13%);
+}
+/* 睁眼之前屏住的那口气：四周暗下来，视线被收向她的眼睛（圆心与不透明度由 intro.js 写入） */
+#hush {
+  position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse 58% 66% at var(--hx, 66%) var(--hy, 46%),
+    rgba(4, 2, 8, 0) 26%, rgba(4, 2, 8, 0.5) 70%, rgba(4, 2, 8, 0.82) 100%);
+}
+/* 睁眼那一刻：以眼睛为中心，整个画面很淡地亮一下。中间是空的（脸本来就亮，再提亮会像蒙了雾），亮在她四周 */
+#flare {
+  position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(circle at var(--fx, 66%) var(--fy, 46%),
+    rgba(255, 120, 160, 0) 0%, rgba(255, 120, 160, 0.05) 9%, rgba(255, 96, 146, 0.17) 20%,
+    rgba(170, 90, 230, 0.08) 40%, rgba(0, 0, 0, 0) 66%);
+}
+#grain { position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay; background-size: 180px 180px; }
+
+/* ── UI 层 ── */
+#ui { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+#ui a, #ui button, #ui .clock { pointer-events: auto; }
+
+/* 标题：左侧。--r 是出场时的显现进度（0..1），首页常态为 1 */
+.brand { position: fixed; left: calc(var(--pad) + clamp(34px, 3vw, 64px)); top: 11.2vh; z-index: 12; --r: 0; pointer-events: none; }
+.brand h1 { margin: 0; font-weight: 400; }
+
+/* 标题（v10「海报」）：一整张 SVG（js/title.js 排、main.js 的 buildTitle 放进来）——
+     上 「凄煌的」，右边一道竖线、一颗红菱、两行小字 VESPER / LAMENTLIT'S；下 「浅眠屿」放到最大，Hypnagos 像签名一样压在右下角。
+   --S 是一个基准字号；整张按 --S 等比缩放，宽 --lkW 个 --S、高 --lkH 个 --S（js/title.js 量完字以后写进来，最宽 4、最高 2.35）。
+   --lhit 是光波扫过时签名轮廓上那一下亮光。光标移到标题上时的呼应见下面的 .lk-lamp、.lk-gemp、.lk-ping（main.js 的 titleHover）。 */
+.lockup {
+  --S: clamp(84px, min(13.6vh, 9vw), 160px); --lhit: 0;
+  position: relative; display: block;
+  width: calc(var(--S) * var(--lkW, 4)); height: calc(var(--S) * var(--lkH, 2.2533));
+}
+.lockup svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lk-base { filter: drop-shadow(0 0 14px rgba(255, 110, 150, 0.2)) drop-shadow(0 2px 10px rgba(6, 3, 11, 0.9)); }
+/* 两个花体词关掉连字、上下文替换（保持 v9.2 定下来的字形） */
+.lk-b, .lk-p { font-weight: 400; font-feature-settings: "liga" 0, "clig" 0, "calt" 0, "dlig" 0; }
+.lk-b { font-family: var(--script); fill: rgba(236, 222, 234, 0.94); }
+.lk-p { font-family: var(--pinyon); fill: url(#hyInk); }
+.lk-edge { fill: none; stroke: rgba(255, 206, 222, calc(0.1 + var(--lhit) * 0.55)); stroke-width: 0.6px; }
+.lk-qi, .lk-de { font-family: var(--zh); }
+.lk-qi { font-weight: 600; }
+.lk-de { font-weight: 500; }
+.lk-qmy { font-family: var(--classic); font-weight: 400; }
+.lk-orn { opacity: clamp(0, calc((var(--r) - 0.35) * 2), 1); }
+.lk-rule { fill: none; stroke: url(#lkRule); stroke-width: 1; }
+/* 光标移到标题上（v9.3）：
+   灯下的字——每个字的一份更亮的副本，带一圈玫瑰色的光晕，只在光标附近那一圈露出来（遮罩跟着光标慢慢走，透明度由 main.js 写入）；
+   两颗菱形随光标靠近亮起来、微微放大（--k 由 main.js 写入）；「屿」飞出去的流星头被光标掠过时闪一下（.lk-ping）。 */
+.lk-lamp-glow { filter: drop-shadow(0 0 3px rgba(255, 150, 185, 0.85)) drop-shadow(0 0 12px rgba(255, 86, 132, 0.42)); }
+.lk-lamp-glow text { fill: #fff3f7; }
+.lk-gem {
+  fill: var(--crimson);
+  transform-box: fill-box; transform-origin: center;
+  transform: scale(calc(1 + var(--k, 0) * 0.25));
+  filter: brightness(calc(1 + var(--k, 0) * 0.35)) drop-shadow(0 0 calc(2px + var(--k, 0) * 5px) rgba(255, 60, 100, calc(0.45 + var(--k, 0) * 0.45)));
+}
+/* v10：两颗菱形（竖线顶上的红菱、「浅」上外白内红的那颗）随光标靠近微微亮起、放大；平时和原来一模一样（--k = 0） */
+.lk-gemp {
+  transform-box: fill-box; transform-origin: center;
+  transform: scale(calc(1 + var(--k, 0) * 0.2));
+  filter: brightness(calc(1 + var(--k, 0) * 0.3));
+}
+/* 中文逐字显现：每个字从下方浮起、由虚到实；--p 是这一个字自己的进度。
+   第一次出场时 --p 由光波逐字写入（离她近的字先亮）；--hit 是光波扫过这个字的那一下辉光。
+   其他时候按 --r 错开约 0.3 秒。 */
+.lockup .gl {
+  --p: clamp(0, calc(var(--r) * (var(--n, 2) * 0.9 + 1.1) - var(--i, 0) * 0.9), 1);
+  fill: var(--bone);
+  opacity: var(--p);
+  transform: translateY(calc((1 - var(--p)) * 18px));
+  filter: blur(calc((1 - var(--p)) * 6px)) drop-shadow(0 0 calc(9px + var(--hit, 0) * 14px) rgba(224, 33, 75, calc(0.36 + var(--hit, 0) * 0.5)));
+}
+.lockup .gl.lk-de { fill: rgba(244, 231, 228, 0.88); }
+/* 「屿」字右上角一颗偶尔闪一下的四角星 */
+.lk-tw { opacity: var(--r); }
+.lk-star {
+  fill: #fff4f7; filter: drop-shadow(0 0 3px rgba(255, 176, 204, 0.95));
+  transform-box: fill-box; transform-origin: center;
+  opacity: 0; transform: scale(0.2);
+  animation: twinkle 8s ease-in-out 3s infinite;
+}
+.lk-star.lk-ping { animation: none; opacity: 0; }
+@keyframes twinkle {
+  0%, 74%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  82% { opacity: 0.95; transform: scale(1) rotate(45deg); }
+  90% { opacity: 0.25; transform: scale(0.55) rotate(80deg); }
+}
+.brand .reading {
+  margin: 1.5vh 0 0;
+  font-size: clamp(12px, 1.8vh, 18px); letter-spacing: 0.1em;
+  color: var(--dim);
+  opacity: calc((var(--r) - 0.5) * 2);
+  text-shadow: 0 1px 14px rgba(6, 3, 11, 0.9);
+}
+.reading .rd-latin { font-family: var(--en); font-style: italic; font-weight: 500; font-size: 1.08em; }
+.reading .rd-sep { margin: 0 0.9em; opacity: 0.6; }
+.reading .rd-zh { font-family: var(--zh); letter-spacing: 0.22em; font-size: 0.9em; }
+
+/* 分隔饰线：左端一枚枪尖、一颗红菱、一道双线，右端一颗四角星；出场时从左往右画出来 */
+.brand-rule {
+  display: block; overflow: visible;
+  width: clamp(170px, 14.5vw, 280px); height: auto; aspect-ratio: 280 / 16;
+  margin: 2.3vh 0 0 -2px;
+  clip-path: inset(-4px calc((1 - var(--r)) * 100%) -4px -4px);
+}
+.rule-silver { fill: rgba(230, 219, 243, 0.78); }
+.rule-ring { fill: none; stroke: rgba(230, 219, 243, 0.6); stroke-width: 0.8; }
+.rule-gem { fill: var(--crimson); filter: drop-shadow(0 0 3px rgba(255, 60, 100, 0.85)); }
+.rule-line { fill: none; stroke: url(#ruleFade); stroke-width: 0.9; }
+.rule-line.thin { stroke-width: 0.5; opacity: 0.7; }
+.rule-star { fill: #f4ecfb; filter: drop-shadow(0 0 3px rgba(220, 200, 255, 0.9)); opacity: 0.85; }
+
+/* 她此刻的状态：「● 醒着 ◆ 你回来了」。红点跟着她的呼吸明灭（--breath 由 main 每帧写入）；睡着时是暗紫色 */
+.status {
+  --breath: 0.5;
+  display: flex; align-items: center; gap: 0.75em;
+  margin: 1.3vh 0 0 0.1em;
+  font-family: var(--small); font-size: clamp(12.5px, 1.45vh, 15px); letter-spacing: 0.28em; white-space: nowrap;
+  color: rgba(194, 178, 192, 0.8);
+  text-shadow: 0 1px 12px rgba(6, 3, 11, 0.95);
+  opacity: calc((var(--r) - 0.5) * 2);
+}
+.st-dot {
+  flex: none; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--crimson-hi);
+  box-shadow: 0 0 calc(3px + var(--breath) * 9px) rgba(255, 60, 100, calc(0.3 + var(--breath) * 0.55));
+  opacity: calc(0.5 + var(--breath) * 0.5);
+  transition: background-color 1s ease;
+}
+.status[data-state="asleep"] .st-dot {
+  background: #9a88d8;
+  box-shadow: 0 0 calc(2px + var(--breath) * 6px) rgba(160, 140, 240, calc(0.15 + var(--breath) * 0.35));
+}
+.st-state { color: rgba(244, 231, 228, 0.92); letter-spacing: 0.28em; }
+.st-state { transition: opacity 0.42s ease, filter 0.42s ease; }
+.status.is-swapping .st-state { opacity: 0; filter: blur(3px); }
+
+/* ── 红线与入口 ── */
+.spine { position: fixed; inset: 0; z-index: 12; pointer-events: none; }
+.spine-line { position: fixed; left: calc(var(--pad) - 30px); top: 0; width: 60px; height: 100vh; overflow: visible; pointer-events: none; }
+.spine-path { fill: none; stroke: url(#spineGrad); stroke-width: 1.3; stroke-linecap: round; }
+.spine-glow { fill: none; stroke: url(#spineGrad); stroke-width: 7; stroke-linecap: round; opacity: 0.42; filter: blur(4px); }
+
+.beads { list-style: none; margin: 0; padding: 0; }
+.bead-item {
+  position: fixed; left: var(--pad); top: calc(var(--y) * 100vh); z-index: 13;
+  opacity: 0; will-change: transform;
+  transition: opacity 0.7s ease;
+}
+.bead-item.is-in { opacity: 1; }
+#ui .bead-item:not(.is-in) .bead { pointer-events: none; }
+.bead {
+  position: relative; display: flex; align-items: center;
+  height: 60px; margin-top: -30px; padding-right: 28px;
+  color: var(--bone); outline: none;
+}
+/* 鳞片：一枚细长的菱形，开放 = 实心发光，未开放 = 空心 */
+.bead-gem {
+  flex: none; position: relative; width: 12px; height: 12px; margin-left: -6px;
+  transform: scale(0.74, 1.18) rotate(45deg);
+  border: 1.2px solid var(--crimson-hi); background: var(--crimson);
+  box-shadow: 0 0 0 4px rgba(224, 33, 75, 0.12), 0 0 16px rgba(224, 33, 75, 0.65);
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.35), background 0.3s, box-shadow 0.3s;
+}
+.bead[data-state="closed"] .bead-gem {
+  background: var(--void); border-color: rgba(255, 92, 126, 0.72);
+  box-shadow: 0 0 0 4px rgba(224, 33, 75, 0.05), 0 0 9px rgba(224, 33, 75, 0.28);
+}
+.bead-idx {
+  margin-left: 22px; width: 1.7em;
+  font-family: var(--en); font-weight: 500; font-size: 12px; letter-spacing: 0.18em;
+  color: var(--dim); font-feature-settings: "lnum" 1, "tnum" 1;
+  transition: color 0.3s;
+}
+.bead-zh {
+  margin-left: 6px;
+  font-family: var(--zh); font-weight: 560;
+  font-size: clamp(19px, 2.75vh, 29px); letter-spacing: 0.34em;
+  text-shadow: 0 1px 16px rgba(6, 3, 11, 0.95), 0 0 2px rgba(6, 3, 11, 0.9);
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1), color 0.3s;
+}
+.bead-en {
+  margin-left: 6px; margin-top: 0.5em;
+  font-family: var(--en); font-weight: 500; font-size: 11px; letter-spacing: 0.34em;
+  color: var(--dim);
+  text-shadow: 0 1px 12px rgba(6, 3, 11, 0.95);
+  transition: color 0.3s, transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.bead[data-state="closed"] .bead-zh { color: rgba(244, 231, 228, 0.78); }
+.bead:hover .bead-gem, .bead:focus-visible .bead-gem {
+  transform: scale(1.12, 1.12) rotate(135deg);
+  background: var(--crimson-hi);
+  box-shadow: 0 0 0 5px rgba(255, 92, 126, 0.2), 0 0 24px rgba(255, 60, 100, 0.95);
+}
+.bead[data-state="closed"]:hover .bead-gem, .bead[data-state="closed"]:focus-visible .bead-gem { background: rgba(255, 92, 126, 0.35); }
+/* 悬停：字底下浮起一团红色的底光，一道细细的红线从鳞片下面往右拉出来 */
+.bead::before {
+  content: ""; position: absolute; z-index: -1; left: 4px; right: -10px; top: 50%; height: 46px; margin-top: -17px;
+  background: radial-gradient(closest-side, rgba(232, 36, 82, 0.52), rgba(224, 33, 75, 0.2) 55%, rgba(224, 33, 75, 0));
+  filter: blur(8px); opacity: 0; transform: scaleX(0.35); transform-origin: 0 50%;
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1);
+  pointer-events: none;
+}
+.bead::after {
+  content: ""; position: absolute; left: 12px; right: 22px; bottom: 12px; height: 1px;
+  background: linear-gradient(90deg, rgba(255, 120, 150, 0.95), rgba(255, 92, 126, 0.4) 65%, rgba(255, 92, 126, 0));
+  box-shadow: 0 0 8px rgba(255, 60, 100, 0.7);
+  transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1);
+  pointer-events: none;
+}
+.bead:hover::before, .bead:focus-visible::before { opacity: 1; transform: scaleX(1); }
+.bead:hover::after, .bead:focus-visible::after { transform: scaleX(1); }
+.bead:hover .bead-zh, .bead:focus-visible .bead-zh { transform: translateX(7px); color: #fff; }
+.bead:hover .bead-en, .bead:focus-visible .bead-en { transform: translateX(7px); color: var(--crimson-hi); }
+.bead:hover .bead-idx, .bead:focus-visible .bead-idx { color: var(--crimson-hi); }
+.bead:focus-visible { outline: 1px dashed rgba(255, 92, 126, 0.7); outline-offset: 2px; }
+
+/* 未开放的提示：悬停只说「尚未开放」，点击后多一句符合氛围的话 */
+.bead-tag {
+  position: absolute; left: 100%; top: 50%; margin-left: -10px;
+  transform: translate(8px, -50%); opacity: 0; pointer-events: none; white-space: nowrap;
+  display: flex; align-items: baseline; gap: 0.9em;
+  padding: 8px 14px 8px 12px;
+  font-family: var(--small); font-size: 13.5px; letter-spacing: 0.12em; color: var(--crimson-hi);
+  border-left: 1px solid rgba(255, 92, 126, 0.65);
+  background: linear-gradient(90deg, rgba(14, 6, 22, 0.86), rgba(14, 6, 22, 0.55));
+  backdrop-filter: blur(6px);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.bead-tag .st { font-weight: 500; letter-spacing: 0.28em; color: var(--bone); }
+.bead-tag .say { display: none; }
+.bead[data-state="closed"]:hover .bead-tag, .bead[data-state="closed"]:focus-visible .bead-tag { opacity: 1; transform: translate(14px, -50%); }
+.bead-item.says .bead-tag { opacity: 1; transform: translate(14px, -50%); }
+.bead-item.says .bead-tag .say { display: inline; }
+
+/* ── 页脚：线终于停在 ET 时钟上 ── */
+.foot { position: fixed; inset: 0; z-index: 12; pointer-events: none; --r: 0; }
+.clock {
+  position: fixed; left: var(--pad); top: 94vh; transform: translateY(-50%);
+  display: flex; align-items: center; gap: 0.8em; outline: none;
+  opacity: var(--r);
+}
+.clock-gem {
+  flex: none; width: 11px; height: 11px; margin-left: -5.5px;
+  transform: scale(0.74, 1.18) rotate(45deg);
+  background: var(--crimson); border: 1.2px solid var(--crimson-hi);
+  box-shadow: 0 0 0 4px rgba(224, 33, 75, 0.1), 0 0 14px rgba(224, 33, 75, 0.7);
+}
+.clock[data-night="0"] .clock-gem { background: var(--bone); border-color: var(--bone); box-shadow: 0 0 0 4px rgba(244, 231, 228, 0.1), 0 0 14px rgba(244, 231, 228, 0.5); }
+.clock-et { margin-left: 14px; font-family: var(--en); font-weight: 600; font-size: 13px; letter-spacing: 0.3em; color: var(--crimson-hi); }
+.clock-time { font-family: var(--en); font-weight: 500; font-size: 20px; letter-spacing: 0.14em; font-feature-settings: "lnum" 1, "tnum" 1; color: var(--bone); text-shadow: 0 1px 12px rgba(6, 3, 11, 0.9); }
+.clock-date {
+  font-family: var(--en); font-style: italic; font-size: 13.5px; letter-spacing: 0.06em; color: var(--dim);
+  max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; margin-left: 0;
+  transition: max-width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s, margin 0.4s;
+}
+.clock:hover .clock-date, .clock:focus-visible .clock-date { max-width: 280px; opacity: 1; margin-left: 0.6em; }
+/* 时间后面：艾欧泽亚的夜里是一弯月牙，白天是一颗四角星 */
+.clock-sky { flex: none; display: inline-grid; width: 13px; height: 13px; margin-left: -0.15em; }
+.clock-sky svg { grid-area: 1 / 1; width: 100%; height: 100%; }
+.sky-moon { color: #e9e0fb; filter: drop-shadow(0 0 4px rgba(200, 180, 255, 0.75)); }
+.sky-sun { color: #ffd9a8; filter: drop-shadow(0 0 4px rgba(255, 200, 140, 0.8)); }
+.clock[data-night="1"] .sky-sun, .clock[data-night="0"] .sky-moon { display: none; }
+
+.legal {
+  position: fixed; left: calc(var(--pad) + 19px); top: 97.8vh; transform: translateY(-50%); margin: 0;
+  font-family: var(--small); font-size: 12.5px; letter-spacing: 0.24em; color: rgba(160, 144, 168, 0.82);
+  opacity: calc(var(--r) * 0.9);
+}
+.legal[hidden] { display: none; }
+
+/* 右下角一排：灯火开关 · 按键提示 · 重看出场 */
+.dock {
+  position: fixed; right: var(--pad); bottom: 3.4vh;
+  display: flex; align-items: center; gap: clamp(18px, 2vw, 34px);
+}
+.replay {
+  display: inline-flex; align-items: center; gap: 0.7em;
+  font-family: var(--small); font-size: 13.5px; letter-spacing: 0.22em; color: rgba(194, 178, 192, 0.86);
+  padding: 8px 2px; opacity: var(--r);
+  text-shadow: 0 1px 12px rgba(6, 3, 11, 0.95);
+  transition: color 0.3s;
+}
+.replay svg { width: 13px; height: 13px; transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.replay:hover { color: var(--crimson-hi); }
+.replay:hover svg { transform: rotate(-200deg); }
+.keyhint {
+  margin: 0;
+  font-family: var(--small); font-size: 13px; letter-spacing: 0.2em; color: rgba(160, 144, 168, 0.88); font-feature-settings: "lnum" 1;
+  opacity: calc(var(--r) * 0.9); text-shadow: 0 1px 12px rgba(6, 3, 11, 0.95);
+}
+.keyhint:empty { display: none; }
+
+/* 灯火开关：一盏小提灯 + 一枚药丸形的拨杆，拨杆上的钮是一颗菱形；亮着时钮是红的、带一圈红光 */
+.lamp {
+  display: inline-flex; align-items: center; gap: 0.65em;
+  font-family: var(--small); font-size: 13.5px; letter-spacing: 0.22em; color: rgba(194, 178, 192, 0.86);
+  padding: 8px 2px; opacity: var(--r);
+  text-shadow: 0 1px 12px rgba(6, 3, 11, 0.95);
+  transition: color 0.3s;
+}
+.lamp-ico { width: 12px; height: 16.5px; overflow: visible; }
+.lamp-flame { fill: var(--crimson-hi); filter: drop-shadow(0 0 3px rgba(255, 92, 126, 0.95)); transition: opacity 0.5s, fill 0.5s; }
+.lamp-track {
+  position: relative; flex: none; width: 32px; height: 15px; margin-left: 0.15em; border-radius: 8px;
+  border: 1px solid rgba(255, 120, 150, 0.55);
+  background: rgba(60, 8, 24, 0.35);
+  box-shadow: inset 0 0 7px rgba(224, 33, 75, 0.35), 0 0 12px rgba(224, 33, 75, 0.28);
+  transition: border-color 0.5s, background 0.5s, box-shadow 0.5s;
+}
+.lamp-knob {
+  position: absolute; top: 50%; left: 19px; width: 7px; height: 7px; margin-top: -3.5px;
+  transform: rotate(45deg);
+  background: var(--crimson-hi); border: 1px solid #ffc0cf;
+  box-shadow: 0 0 8px rgba(255, 60, 100, 0.95);
+  transition: left 0.45s cubic-bezier(0.3, 1.3, 0.5, 1), background 0.4s, box-shadow 0.4s, border-color 0.4s;
+}
+.lamp:hover { color: #fff; }
+.lamp:hover .lamp-track { border-color: rgba(255, 150, 176, 0.85); }
+.lamp:focus-visible { outline: 1px dashed rgba(255, 92, 126, 0.7); outline-offset: 3px; }
+.lamp.is-off { color: rgba(160, 148, 176, 0.75); }
+.lamp.is-off .lamp-flame { opacity: 0.15; fill: #b9a8d8; }
+.lamp.is-off .lamp-track { border-color: rgba(200, 186, 230, 0.35); background: rgba(20, 12, 34, 0.4); box-shadow: none; }
+.lamp.is-off .lamp-knob { left: 4px; background: transparent; border-color: rgba(220, 206, 246, 0.7); box-shadow: 0 0 5px rgba(180, 160, 240, 0.4); }
+
+/* 右上角的哥特式角花 */
+.corner {
+  position: fixed; top: clamp(10px, 1.5vh, 20px); right: clamp(10px, 1.5vh, 20px);
+  width: clamp(110px, 14vh, 168px); height: auto; aspect-ratio: 1;
+  overflow: visible; pointer-events: none;
+  opacity: calc(var(--r) * 0.62);
+}
+.corner-curl path { stroke: rgba(230, 219, 243, 0.62); }
+.corner-ring { fill: none; stroke: rgba(230, 219, 243, 0.55); stroke-width: 0.8; }
+.corner-gem { fill: var(--crimson); filter: drop-shadow(0 0 4px rgba(255, 60, 100, 0.9)); }
+.corner-dot { fill: rgba(230, 219, 243, 0.7); }
+.corner-star { fill: #f4ecfb; filter: drop-shadow(0 0 3px rgba(220, 200, 255, 0.9)); }
+
+/* 跳过：开场期间（标题卡收尾 + 入场）右上角随时可点，也可以按 Enter / Space / Esc。
+   放在加载画面（#boot，z-index 100）上面、光标画布（110）下面。第 21 轮起默认不显示（js/config.js → intro.skipButton），样式留着备用 */
+.skip {
+  position: fixed; top: clamp(20px, 3.6vh, 40px); right: var(--pad); z-index: 106;
+  opacity: 0; pointer-events: none;
+  font-family: var(--small); font-size: 13.5px; letter-spacing: 0.3em; color: var(--ash);
+  padding: 10px 4px; border-bottom: 1px solid rgba(255, 92, 126, 0.45);
+  transition: opacity 0.6s ease, color 0.3s, border-color 0.3s;
+}
+.skip.is-on { opacity: 0.85; pointer-events: auto; }
+.skip:hover { color: #fff; border-color: var(--crimson-hi); }
+.skip kbd { margin-left: 1em; font-family: var(--en); font-size: 11px; letter-spacing: 0.16em; color: var(--dim); border: 1px solid rgba(194, 178, 192, 0.3); padding: 2px 6px; }
+
+/* ── 光标画布 ── */
+/* 光标画布盖在加载黑幕（z-index 100）之上：加载期间指针也在，不会出现「光标消失」的空白期 */
+#fx, #cur { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#fx { z-index: 110; mix-blend-mode: screen; }
+#cur { z-index: 111; }
+
+/* ── 离开页面：线被拉紧，画面沉入暗红 ── */
+body.is-leaving::after {
+  content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(224, 33, 75, 0.3), var(--void) 72%);
+  animation: leaveVeil 0.5s ease forwards;
+}
+@keyframes leaveVeil { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── 较窄的桌面窗口 ── */
+@media (max-width: 1180px) {
+  .bead-en { display: none; }
+  .bead-zh { letter-spacing: 0.26em; }
+  .keyhint { display: none; }
+}
+@media (max-width: 900px) {
+  .brand { left: calc(var(--pad) + 30px); }
+  .legal { display: none; }
+}
+@media (max-height: 640px) {
+  .legal { display: none; }
+  .bead { height: 48px; margin-top: -24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bead-gem, .bead-zh, .bead-en, .bead-tag, .replay svg, .bead::before, .bead::after, .lamp-knob { transition: none; }
+  .lk-star { animation: none; }
+}

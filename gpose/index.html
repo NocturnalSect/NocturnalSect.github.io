@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>留影 ✦ 凄煌的浅眠屿</title>
+<meta name="description" content="凄煌的浅眠屿 · 留影：她在艾欧泽亚留下的照片。">
+<meta name="theme-color" content="#06030b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1.5 25 16 16 30.5 7 16z' fill='%23e0214b'/%3E%3Cpath d='M16 9 20.5 16 16 23 11.5 16z' fill='%2306030b'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/NotoSerifSC-display-subset.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/CormorantGaramond-var-latin.woff2">
+<link rel="stylesheet" href="../css/sub.css">
+<link rel="stylesheet" href="../css/bgm.css">
+</head>
+<body class="sub" data-page="gpose">
+<!-- 子页面「留影」（v9.2）：外框（左边的红线与入口、夜空、时间、背景音乐）由 js/sub.js 搭起来，照片墙由 js/gpose.js 按 gpose/gallery.js 生成 -->
+<div class="sub-sky" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="threads" aria-hidden="true"></div>
+<div class="sub-shade" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+
+<nav class="rail" id="rail" aria-label="站点入口"></nav>
+
+<main class="page" id="page">
+  <header class="ph">
+    <p class="ph-kicker rise" id="phKicker" style="--d:.05">03 · GPOSE</p>
+    <h1 class="ph-title rise" style="--d:.12"><span class="ph-zh" id="phZh">留影</span><span class="ph-en" id="phEn">Gpose</span></h1>
+    <svg class="ph-rule rise" style="--d:.2" viewBox="0 0 280 16" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="phRuleFade" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="266" y2="0">
+          <stop offset="0" stop-color="#e6dbf3" stop-opacity=".78"/>
+          <stop offset=".7" stop-color="#e6dbf3" stop-opacity=".3"/>
+          <stop offset="1" stop-color="#e6dbf3" stop-opacity=".08"/>
+        </linearGradient>
+      </defs>
+      <path class="rule-silver" d="M0 8 L12 6.7 L16 8 L12 9.3 Z"/>
+      <circle class="rule-silver" cx="22" cy="8" r="1.1"/>
+      <path class="rule-ring" d="M34 0.8 L41.2 8 L34 15.2 L26.8 8 Z"/>
+      <path class="rule-gem" d="M34 3.2 L38.8 8 L34 12.8 L29.2 8 Z"/>
+      <circle class="rule-silver" cx="46" cy="8" r="1.1"/>
+      <path class="rule-line" d="M52 8 H262"/>
+      <path class="rule-line thin" d="M52 10.6 H160"/>
+      <path class="rule-star" d="M271 2.6 L272.2 6.8 L276.4 8 L272.2 9.2 L271 13.4 L269.8 9.2 L265.6 8 L269.8 6.8 Z"/>
+    </svg>
+    <p class="ph-lead rise" id="phLead" style="--d:.28">底片仍在显影。</p>
+  </header>
+
+  <div class="shots-bar rise" id="bar" style="--d:.3" hidden>
+    <div class="tags" id="tags"></div>
+    <p class="shots-count" id="count"></p>
+  </div>
+  <ul class="shots" id="shots"></ul>
+
+  <!-- 还没有照片：一条底片，中间那格慢慢显出一弯月亮 -->
+  <section class="empty rise" id="empty" style="--d:.34" hidden>
+    <svg class="empty-film" viewBox="0 0 460 170" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="filmGlow" cx="50%" cy="45%" r="60%">
+          <stop offset="0" stop-color="#5a2a6e"/><stop offset=".6" stop-color="#1b0e29"/><stop offset="1" stop-color="#0a0612"/>
+        </radialGradient>
+        <mask id="filmMoon"><rect x="0" y="0" width="460" height="170" fill="#fff"/><circle cx="238" cy="78" r="15" fill="#000"/></mask>
+      </defs>
+      <g transform="rotate(-3 230 85)">
+        <rect class="film-edge" x="0" y="20" width="460" height="130" rx="3"/>
+        <g class="film-holes">
+          <rect class="film-hole" x="12" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="37" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="62" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="87" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="112" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="137" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="162" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="187" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="212" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="237" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="262" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="287" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="312" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="337" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="362" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="387" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="412" y="28" width="13" height="9" rx="1.5"/><rect class="film-hole" x="437" y="28" width="13" height="9" rx="1.5"/>
+          <rect class="film-hole" x="12" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="37" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="62" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="87" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="112" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="137" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="162" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="187" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="212" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="237" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="262" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="287" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="312" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="337" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="362" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="387" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="412" y="133" width="13" height="9" rx="1.5"/><rect class="film-hole" x="437" y="133" width="13" height="9" rx="1.5"/>
+        </g>
+        <rect class="film-cell" x="18" y="46" width="128" height="78"/>
+        <rect class="film-cell" x="166" y="46" width="128" height="78"/>
+        <rect class="film-cell" x="314" y="46" width="128" height="78"/>
+        <rect class="film-dev" x="166" y="46" width="128" height="78" fill="url(#filmGlow)"/>
+        <g class="film-dev">
+          <circle cx="230" cy="80" r="16" fill="#fff1f6" mask="url(#filmMoon)"/>
+          <circle cx="190" cy="62" r="1.1" fill="#fff"/><circle cx="268" cy="104" r="0.9" fill="#fff"/><circle cx="276" cy="58" r="1.3" fill="#ffd0de"/><circle cx="182" cy="108" r="0.8" fill="#fff"/>
+        </g>
+        <rect class="film-dev" style="animation-delay:-3s" x="18" y="46" width="128" height="78" fill="url(#filmGlow)" opacity=".35"/>
+        <rect class="film-dev" style="animation-delay:-1.5s" x="314" y="46" width="128" height="78" fill="url(#filmGlow)" opacity=".35"/>
+      </g>
+    </svg>
+    <p class="empty-title">底片仍在显影</p>
+    <p class="empty-sub">这里还没有照片。</p>
+  </section>
+
+  <p class="notice" id="notice" hidden></p>
+</main>
+
+<!-- 左下角艾欧泽亚时间（js/eorzea.js），右下角背景音乐「夜曲」（js/bgm.js） -->
+<div class="clock" id="clock" tabindex="0" aria-label="艾欧泽亚时间">
+  <i class="clock-gem" aria-hidden="true"></i>
+  <span class="clock-et">ET</span>
+  <span class="clock-time" data-et-time>--:--</span>
+  <i class="clock-sky" aria-hidden="true">
+    <svg class="sky-moon" viewBox="0 0 14 14"><mask id="clockMoonCut"><rect width="14" height="14" fill="#fff"/><circle cx="9.6" cy="4.6" r="4.5" fill="#000"/></mask><circle cx="7" cy="7" r="5.4" fill="currentColor" mask="url(#clockMoonCut)"/></svg>
+    <svg class="sky-sun" viewBox="0 0 14 14"><path d="M7 0.4 L8.1 5.9 L13.6 7 L8.1 8.1 L7 13.6 L5.9 8.1 L0.4 7 L5.9 5.9 Z" fill="currentColor"/><circle cx="7" cy="7" r="1.6" fill="currentColor"/></svg>
+  </i>
+  <span class="clock-date" data-et-date></span>
+</div>
+<div class="dock" id="dock"></div>
+
+<svg class="corner" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="cornerH" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="138" y2="0"><stop offset="0" stop-color="#e6dbf3" stop-opacity=".85"/><stop offset="1" stop-color="#e6dbf3" stop-opacity="0"/></linearGradient>
+    <linearGradient id="cornerV" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="138"><stop offset="0" stop-color="#e6dbf3" stop-opacity=".85"/><stop offset="1" stop-color="#e6dbf3" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g transform="translate(152 8) scale(-1 1)">
+    <path d="M0 0 H138" stroke="url(#cornerH)" stroke-width=".9" fill="none"/>
+    <path d="M0 0 V138" stroke="url(#cornerV)" stroke-width=".9" fill="none"/>
+    <path d="M8 8 H74" stroke="url(#cornerH)" stroke-width=".55" fill="none"/>
+    <path d="M8 8 V74" stroke="url(#cornerV)" stroke-width=".55" fill="none"/>
+    <g class="corner-curl" fill="none" stroke-width=".8" stroke-linecap="round">
+      <path d="M21 13 C34 13 41 19 39 26 C37 32 29 31 30 25 C31 21 36 22 35 26"/>
+      <path d="M13 21 C13 34 19 41 26 39 C32 37 31 29 25 30 C21 31 22 36 26 35"/>
+      <path d="M42 8 C50 8 55 11 58 15"/>
+      <path d="M8 42 C8 50 11 55 15 58"/>
+    </g>
+    <path class="corner-ring" d="M13 3 L23 13 L13 23 L3 13 Z"/>
+    <path class="corner-gem" d="M13 6.4 L19.6 13 L13 19.6 L6.4 13 Z"/>
+    <circle class="corner-dot" cx="64" cy="18" r="1.1"/>
+    <circle class="corner-dot" cx="18" cy="64" r="1.1"/>
+    <path class="corner-star" d="M100 -3.6 L101 -1 L103.6 0 L101 1 L100 3.6 L99 1 L96.4 0 L99 -1 Z"/>
+    <path class="corner-star" d="M0 96.4 L1 99 L3.6 100 L1 101 L0 103.6 L-1 101 L-3.6 100 L-1 99 Z"/>
+  </g>
+</svg>
+
+<!-- 看大图 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="看大图" aria-hidden="true">
+  <div class="lb-stage" id="lbStage">
+    <img class="lb-img" id="lbImg" alt="">
+  </div>
+  <div class="lb-cap">
+    <p class="lb-title" id="lbTitle"></p>
+    <p class="lb-meta" id="lbMeta"></p>
+    <p class="lb-note" id="lbNote"></p>
+  </div>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一张" data-hover><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.2 2.8 5 8l5.2 5.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一张" data-hover><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.8 2.8 11 8l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="关闭" data-hover><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+  <span class="lb-count" id="lbCount"></span>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="cur" aria-hidden="true"></canvas>
+<noscript><p style="position:fixed;inset:0;z-index:200;display:grid;place-items:center;margin:0;background:#06030b;color:#f4e7e4;font:16px serif">留影 ✦ 凄煌的浅眠屿 —— 这个页面需要启用 JavaScript。</p></noscript>
+<script type="module" src="../js/gpose.js"></script>
+</body>
+</html>

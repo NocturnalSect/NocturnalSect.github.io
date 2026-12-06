@@ -1,0 +1,26 @@
+字体许可说明
+这个文件夹里的字体都以 SIL Open Font License 1.1（OFL）发布：可以免费用在网站上，也可以随网站一起再分发，但不能单独拿去卖。
+OFL 要求字体和它的版权声明、许可全文放在一起，所以每款字体的许可全文都放在同一个文件夹的 OFL-*.txt 里。
+这几份 OFL-*.txt 是从 Google Fonts 的官方仓库 github.com/google/fonts（ofl/<字体>/OFL.txt）原样下载的，一个字都没改，开头一行就是那款字体的版权声明。
+这里的 .woff2 都是只含用到的字的子集（算 OFL 里说的修改版），许可不变，仍是 OFL 1.1。
+
+- Pinyon Script（子集，仅含 Hypnagos 这几个字母；v9.1 起用于花体大字 Hypnagos，v10 起是标题右下角的签名）
+  字体文件：PinyonScript-subset.woff2
+  许可全文：OFL-PinyonScript.txt —— Copyright 2024 The Pinyon Project Authors (https://github.com/SorkinType/Pinyon)
+- Ballet（子集，取 opsz 72 的显示用字形；v9.1 用于和「凄煌」同一排的 Lamentlit's，v9 用于 Hypnagos）
+  字体文件：Ballet-subset.woff2
+  许可全文：OFL-Ballet.txt —— Copyright 2020 The Ballet Project Authors (https://github.com/Omnibus-Type/Ballet)
+- Cactus Classical Serif 仙人掌古典宋（子集，仅含「浅眠屿」与加载画面上的中文；v9.1 起）
+  字体文件：CactusClassicalSerif-subset.woff2
+  许可全文：OFL-CactusClassicalSerif.txt —— Copyright 2024 The Caactus Classical Serif Project Authors (https://github.com/MoonlitOwen/CactusSerif)（Caactus 是原文如此）
+- Noto Serif SC 思源宋体
+  字体文件：NotoSerifSC-display-subset.woff2（显示用子集，可变字重 400–700：标题、入口、页面上的小字，以及手记 / 留影 / 关于三个子页面和背景音乐播放器上的字；v9 起）
+            NotoSerifSC-500-subset.woff2（旧子集，仅含标题 / 入口 / 副标用到的字：v1 – v7 的中文字体，之后作为缺字时的备用）
+  许可全文：OFL-NotoSerifSC.txt —— Copyright 2012 Google Inc. All Rights Reserved.（字体文件里写的是 (c) 2017-2024 Adobe (http://www.adobe.com/).）
+- Cormorant Garamond（latin / latin-ext 子集）
+  字体文件：CormorantGaramond-var-latin.woff2、CormorantGaramond-italic-500-latin.woff2、CormorantGaramond-italic-500-latin-ext.woff2
+  许可全文：OFL-CormorantGaramond.txt —— Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+重新生成：这些子集是在原型项目（Webpage/）里用脚本生成的——`node tools/make-script-font.mjs`（Ballet、Pinyon Script）、
+`node tools/make-display-font.mjs`（思源宋体显示子集、仙人掌古典宋）、`node tools/make-fonts.mjs`（Noto Serif SC 旧子集），生成后把新的字体文件复制到这里。
+换用别的字体时，把那款字体的 OFL.txt 也一起放进来，并在上面补一条。

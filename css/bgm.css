@@ -1,0 +1,140 @@
+/* ═══════════════════════════════════════════════════════════
+   背景音乐「夜曲」（v9.2）：首页与子页面右下角。js/bgm.js 生成，曲目在 assets/music/playlist.js。
+   收起时只有四根小竖条 + 曲名；点曲名展开一个小面板（进度、上一首 / 播放 / 下一首、顺序、音量、曲目单）。
+   颜色、字体沿用首页的变量（--crimson、--small……）。
+   ═══════════════════════════════════════════════════════════ */
+.bgm {
+  position: relative; display: inline-flex; align-items: center; gap: 0.5em;
+  font-family: var(--small); font-size: 13.5px; letter-spacing: 0.2em; color: rgba(194, 178, 192, 0.86);
+  opacity: var(--r, 1);
+  text-shadow: 0 1px 12px rgba(6, 3, 11, 0.95);
+  font-synthesis-style: none; /* 中文曲名、作者不要被硬掰斜 */
+}
+.bgm button { font: inherit; letter-spacing: inherit; color: inherit; }
+.bgm-toggle { display: inline-grid; place-items: center; width: 26px; height: 26px; margin: 0 -4px 0 0; border-radius: 50%; transition: color 0.3s; }
+.bgm-bars { display: inline-flex; align-items: flex-end; gap: 2px; width: 14px; height: 12px; }
+.bgm-bars i {
+  flex: 1; height: 100%; border-radius: 1px; background: currentColor;
+  transform-origin: 50% 100%; transform: scaleY(var(--h, 0.2));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.bgm-bars i:nth-child(1) { --h: 0.34; }
+.bgm-bars i:nth-child(2) { --h: 0.62; }
+.bgm-bars i:nth-child(3) { --h: 0.44; }
+.bgm-bars i:nth-child(4) { --h: 0.24; }
+.bgm-label { max-width: 9.5em; padding: 8px 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; transition: color 0.3s; }
+.bgm-name { white-space: nowrap; }
+.bgm-toggle:hover, .bgm-label:hover, .bgm.is-open .bgm-label { color: #fff; }
+.bgm-toggle:focus-visible, .bgm-label:focus-visible, .bgm-panel button:focus-visible, .bgm-range:focus-visible {
+  outline: 1px dashed rgba(255, 92, 126, 0.7); outline-offset: 3px;
+}
+/* 在放：竖条跳起来、变红，带一点红光 */
+.bgm[data-state="playing"] .bgm-toggle { color: var(--crimson-hi); filter: drop-shadow(0 0 4px rgba(255, 60, 100, 0.75)); }
+.bgm[data-state="playing"] .bgm-label { color: rgba(244, 231, 228, 0.94); }
+.bgm[data-state="playing"] .bgm-bars i { animation: bgmBar 1.15s ease-in-out infinite; }
+.bgm[data-state="playing"] .bgm-bars i:nth-child(2) { animation-duration: 0.92s; animation-delay: -0.4s; }
+.bgm[data-state="playing"] .bgm-bars i:nth-child(3) { animation-duration: 1.31s; animation-delay: -0.7s; }
+.bgm[data-state="playing"] .bgm-bars i:nth-child(4) { animation-duration: 1.03s; animation-delay: -0.2s; }
+@keyframes bgmBar { 0%, 100% { transform: scaleY(0.22); } 50% { transform: scaleY(1); } }
+/* 浏览器拦下了：竖条轻轻呼吸，提示点一下就能接着放 */
+.bgm[data-state="blocked"] .bgm-toggle { animation: bgmAsk 2.4s ease-in-out infinite; }
+@keyframes bgmAsk { 0%, 100% { color: rgba(194, 178, 192, 0.86); } 50% { color: var(--crimson-hi); } }
+/* 还没放上曲子 */
+.bgm[data-state="empty"] .bgm-toggle, .bgm[data-state="error"] .bgm-toggle { opacity: 0.5; }
+
+/* ── 展开的小面板 ── */
+.bgm-panel {
+  position: absolute; right: -10px; bottom: calc(100% + 16px); z-index: 40;
+  width: 300px; padding: 14px 16px 12px;
+  pointer-events: auto; cursor: default;
+  font-size: 13px; letter-spacing: 0.08em; color: var(--bone); text-shadow: none;
+  background: linear-gradient(180deg, rgba(24, 12, 37, 0.95), rgba(10, 5, 18, 0.97));
+  border: 1px solid rgba(230, 219, 243, 0.13); border-top-color: rgba(255, 92, 126, 0.42);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 92, 126, 0.08);
+  backdrop-filter: blur(10px);
+  animation: bgmIn 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.bgm-panel[hidden] { display: none; }
+@keyframes bgmIn { from { opacity: 0; transform: translateY(8px); } }
+/* 面板右下角一个小尖，指着曲名 */
+.bgm-panel::after {
+  content: ""; position: absolute; right: 44px; bottom: -6px; width: 10px; height: 10px; transform: rotate(45deg);
+  background: rgb(11, 6, 19); border-right: 1px solid rgba(230, 219, 243, 0.13); border-bottom: 1px solid rgba(230, 219, 243, 0.13);
+}
+.bgm-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.bgm-kicker { display: inline-flex; align-items: center; gap: 0.8em; font-family: var(--en); font-weight: 600; font-size: 10.5px; letter-spacing: 0.36em; color: var(--dim); }
+.bgm-kicker i { width: 5px; height: 5px; transform: rotate(45deg); background: var(--crimson); box-shadow: 0 0 5px rgba(255, 60, 100, 0.8); }
+.bgm-x { display: grid; place-items: center; width: 22px; height: 22px; margin: -4px -6px 0 0; color: var(--dim); transition: color 0.25s; }
+.bgm-x svg { width: 13px; height: 13px; }
+.bgm-x:hover { color: #fff; }
+.bgm-now { margin: 0 0 8px; }
+.bgm-now p { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bgm-title { font-size: 16px; letter-spacing: 0.1em; color: var(--bone); }
+.bgm-artist { margin-top: 3px !important; font-family: var(--en); font-style: italic; font-size: 13px; letter-spacing: 0.04em; color: var(--dim); }
+.bgm-seek { display: flex; align-items: center; gap: 9px; font-family: var(--en); font-size: 12px; letter-spacing: 0.06em; color: var(--dim); font-feature-settings: "lnum" 1, "tnum" 1; }
+.bgm-ctrl { display: flex; align-items: center; gap: 6px; margin: 6px 0 2px; }
+.bgm-btn { display: grid; place-items: center; width: 30px; height: 30px; color: rgba(214, 200, 214, 0.85); transition: color 0.25s, transform 0.25s; }
+.bgm-btn svg { width: 15px; height: 15px; }
+.bgm-btn:hover:not(:disabled) { color: #fff; }
+.bgm-btn:disabled { opacity: 0.35; cursor: default; }
+.bgm-play {
+  width: 36px; height: 36px; border-radius: 50%; color: #fff;
+  border: 1px solid rgba(255, 92, 126, 0.6); background: radial-gradient(circle, rgba(224, 33, 75, 0.32), rgba(224, 33, 75, 0.08));
+  box-shadow: 0 0 14px rgba(224, 33, 75, 0.3);
+}
+.bgm-play svg { width: 14px; height: 14px; }
+.bgm-play:hover:not(:disabled) { box-shadow: 0 0 20px rgba(255, 60, 100, 0.6); }
+.bgm-mode { margin-right: auto; }
+.bgm-vol { display: flex; align-items: center; gap: 6px; width: 92px; color: rgba(214, 200, 214, 0.75); }
+.bgm-vol svg { flex: none; width: 14px; height: 14px; }
+
+/* 细细的滑条，钮是一颗菱形 */
+.bgm-range {
+  --v: 0;
+  flex: 1; min-width: 0; height: 16px; margin: 0;
+  -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer;
+}
+.bgm-range:disabled { cursor: default; opacity: 0.45; }
+.bgm-range::-webkit-slider-runnable-track {
+  height: 2px; border-radius: 1px;
+  background: linear-gradient(90deg, rgba(255, 92, 126, 0.92) calc(var(--v) * 100%), rgba(230, 219, 243, 0.17) 0);
+}
+.bgm-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 9px; height: 9px; margin-top: -3.5px;
+  transform: rotate(45deg); background: #ffe6ec; border: 1px solid var(--crimson-hi);
+  box-shadow: 0 0 6px rgba(255, 60, 100, 0.85);
+}
+.bgm-range::-moz-range-track { height: 2px; background: rgba(230, 219, 243, 0.17); }
+.bgm-range::-moz-range-progress { height: 2px; background: rgba(255, 92, 126, 0.92); }
+.bgm-range::-moz-range-thumb { width: 7px; height: 7px; border-radius: 0; transform: rotate(45deg); background: #ffe6ec; border: 1px solid var(--crimson-hi); }
+
+/* 曲目单 */
+.bgm-list {
+  list-style: none; margin: 10px -6px 0; padding: 8px 0 0; max-height: 196px; overflow: auto;
+  border-top: 1px solid rgba(230, 219, 243, 0.09);
+  scrollbar-width: thin; scrollbar-color: rgba(255, 92, 126, 0.4) transparent;
+}
+.bgm-list:empty { display: none; }
+.bgm-item {
+  display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 6px 8px; text-align: left;
+  color: rgba(214, 200, 214, 0.8); transition: background 0.25s, color 0.25s;
+}
+.bgm-item:hover { background: rgba(224, 33, 75, 0.1); color: #fff; }
+.bgm-no { flex: none; font-family: var(--en); font-size: 11.5px; letter-spacing: 0.12em; color: var(--dim); font-feature-settings: "lnum" 1, "tnum" 1; }
+.bgm-it { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; letter-spacing: 0.08em; }
+.bgm-ia { flex: none; max-width: 40%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--en); font-style: italic; font-size: 12px; letter-spacing: 0.02em; color: var(--dim); }
+.bgm-item.is-cur { color: #fff; }
+.bgm-item.is-cur .bgm-no { color: var(--crimson-hi); }
+.bgm-item.is-bad { opacity: 0.45; text-decoration: line-through; text-decoration-color: rgba(255, 92, 126, 0.6); }
+.bgm-empty { display: none; margin: 4px 0 2px; color: var(--dim); letter-spacing: 0.14em; }
+.bgm[data-state="empty"] .bgm-empty { display: block; }
+.bgm[data-state="empty"] .bgm-seek, .bgm[data-state="empty"] .bgm-ctrl, .bgm[data-state="empty"] .bgm-now { display: none; }
+
+@media (max-width: 900px) {
+  .bgm-label { max-width: 5.5em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bgm[data-state="playing"] .bgm-bars i, .bgm[data-state="blocked"] .bgm-toggle { animation: none; }
+  .bgm[data-state="playing"] .bgm-bars i { transform: scaleY(0.7); }
+  .bgm-panel { animation: none; }
+}

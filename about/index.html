@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于 ✦ 凄煌的浅眠屿</title>
+<meta name="description" content="凄煌的浅眠屿 · 关于：凄煌（Lamentlit）是谁，以及这座浅眠屿。">
+<meta name="theme-color" content="#06030b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1.5 25 16 16 30.5 7 16z' fill='%23e0214b'/%3E%3Cpath d='M16 9 20.5 16 16 23 11.5 16z' fill='%2306030b'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/NotoSerifSC-display-subset.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/CormorantGaramond-var-latin.woff2">
+<link rel="stylesheet" href="../css/sub.css">
+<link rel="stylesheet" href="../css/bgm.css">
+</head>
+<body class="sub" data-page="about">
+<!-- 子页面「关于」（v9.2）：外框（左边的红线与入口、夜空、时间、背景音乐）由 js/sub.js 搭起来，内容由 js/about.js 按 about/profile.js 填进来 -->
+<div class="sub-sky" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="threads" aria-hidden="true"></div>
+<div class="sub-shade" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+
+<nav class="rail" id="rail" aria-label="站点入口"></nav>
+
+<main class="page" id="page">
+  <header class="ph">
+    <p class="ph-kicker rise" id="phKicker" style="--d:.05">04 · ABOUT</p>
+    <h1 class="ph-title rise" style="--d:.12"><span class="ph-zh" id="phZh">关于</span><span class="ph-en" id="phEn">About</span></h1>
+    <svg class="ph-rule rise" style="--d:.2" viewBox="0 0 280 16" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="phRuleFade" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="266" y2="0">
+          <stop offset="0" stop-color="#e6dbf3" stop-opacity=".78"/>
+          <stop offset=".7" stop-color="#e6dbf3" stop-opacity=".3"/>
+          <stop offset="1" stop-color="#e6dbf3" stop-opacity=".08"/>
+        </linearGradient>
+      </defs>
+      <path class="rule-silver" d="M0 8 L12 6.7 L16 8 L12 9.3 Z"/>
+      <circle class="rule-silver" cx="22" cy="8" r="1.1"/>
+      <path class="rule-ring" d="M34 0.8 L41.2 8 L34 15.2 L26.8 8 Z"/>
+      <path class="rule-gem" d="M34 3.2 L38.8 8 L34 12.8 L29.2 8 Z"/>
+      <circle class="rule-silver" cx="46" cy="8" r="1.1"/>
+      <path class="rule-line" d="M52 8 H262"/>
+      <path class="rule-line thin" d="M52 10.6 H160"/>
+      <path class="rule-star" d="M271 2.6 L272.2 6.8 L276.4 8 L272.2 9.2 L271 13.4 L269.8 9.2 L265.6 8 L269.8 6.8 Z"/>
+    </svg>
+    <p class="ph-lead rise" id="phLead" style="--d:.28">关于她的事，还在慢慢写。</p>
+  </header>
+
+  <section class="ab-hero">
+    <figure class="ab-portrait rise" id="portrait" style="--d:.3"></figure>
+    <div class="ab-id rise" style="--d:.36">
+      <h2 class="ab-name"><span class="ab-zh" id="abZh">凄煌</span><span class="ab-en" id="abEn">Lamentlit</span></h2>
+      <p class="ab-epithet" id="abEpithet"></p>
+      <dl class="ab-facts" id="facts"></dl>
+    </div>
+  </section>
+  <div class="ab-secs" id="secs"></div>
+</main>
+
+<!-- 左下角艾欧泽亚时间（js/eorzea.js），右下角背景音乐「夜曲」（js/bgm.js） -->
+<div class="clock" id="clock" tabindex="0" aria-label="艾欧泽亚时间">
+  <i class="clock-gem" aria-hidden="true"></i>
+  <span class="clock-et">ET</span>
+  <span class="clock-time" data-et-time>--:--</span>
+  <i class="clock-sky" aria-hidden="true">
+    <svg class="sky-moon" viewBox="0 0 14 14"><mask id="clockMoonCut"><rect width="14" height="14" fill="#fff"/><circle cx="9.6" cy="4.6" r="4.5" fill="#000"/></mask><circle cx="7" cy="7" r="5.4" fill="currentColor" mask="url(#clockMoonCut)"/></svg>
+    <svg class="sky-sun" viewBox="0 0 14 14"><path d="M7 0.4 L8.1 5.9 L13.6 7 L8.1 8.1 L7 13.6 L5.9 8.1 L0.4 7 L5.9 5.9 Z" fill="currentColor"/><circle cx="7" cy="7" r="1.6" fill="currentColor"/></svg>
+  </i>
+  <span class="clock-date" data-et-date></span>
+</div>
+<div class="dock" id="dock"></div>
+
+<svg class="corner" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="cornerH" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="138" y2="0"><stop offset="0" stop-color="#e6dbf3" stop-opacity=".85"/><stop offset="1" stop-color="#e6dbf3" stop-opacity="0"/></linearGradient>
+    <linearGradient id="cornerV" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="138"><stop offset="0" stop-color="#e6dbf3" stop-opacity=".85"/><stop offset="1" stop-color="#e6dbf3" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g transform="translate(152 8) scale(-1 1)">
+    <path d="M0 0 H138" stroke="url(#cornerH)" stroke-width=".9" fill="none"/>
+    <path d="M0 0 V138" stroke="url(#cornerV)" stroke-width=".9" fill="none"/>
+    <path d="M8 8 H74" stroke="url(#cornerH)" stroke-width=".55" fill="none"/>
+    <path d="M8 8 V74" stroke="url(#cornerV)" stroke-width=".55" fill="none"/>
+    <g class="corner-curl" fill="none" stroke-width=".8" stroke-linecap="round">
+      <path d="M21 13 C34 13 41 19 39 26 C37 32 29 31 30 25 C31 21 36 22 35 26"/>
+      <path d="M13 21 C13 34 19 41 26 39 C32 37 31 29 25 30 C21 31 22 36 26 35"/>
+      <path d="M42 8 C50 8 55 11 58 15"/>
+      <path d="M8 42 C8 50 11 55 15 58"/>
+    </g>
+    <path class="corner-ring" d="M13 3 L23 13 L13 23 L3 13 Z"/>
+    <path class="corner-gem" d="M13 6.4 L19.6 13 L13 19.6 L6.4 13 Z"/>
+    <circle class="corner-dot" cx="64" cy="18" r="1.1"/>
+    <circle class="corner-dot" cx="18" cy="64" r="1.1"/>
+    <path class="corner-star" d="M100 -3.6 L101 -1 L103.6 0 L101 1 L100 3.6 L99 1 L96.4 0 L99 -1 Z"/>
+    <path class="corner-star" d="M0 96.4 L1 99 L3.6 100 L1 101 L0 103.6 L-1 101 L-3.6 100 L-1 99 Z"/>
+  </g>
+</svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="cur" aria-hidden="true"></canvas>
+<noscript><p style="position:fixed;inset:0;z-index:200;display:grid;place-items:center;margin:0;background:#06030b;color:#f4e7e4;font:16px serif">关于 ✦ 凄煌的浅眠屿 —— 这个页面需要启用 JavaScript。</p></noscript>
+<script type="module" src="../js/about.js"></script>
+</body>
+</html>
